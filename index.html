@@ -183,6 +183,11 @@ code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.88em;background:v
 .call.dock::before{left:-8px;top:var(--ay,40px)}
 .call.free{width:min(380px,calc(100% - 32px))}
 .call.free::before{display:none}
+.call .fold{position:absolute;top:10px;right:12px;font:inherit;font-size:13px;line-height:1.6;color:var(--mute);background:var(--soft);border:0;border-radius:999px;padding:1px 10px;cursor:pointer}
+.call.mini{width:auto;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 16px;cursor:pointer}
+.call.mini>*:not(.fold):not(:first-child):not(.ring){display:none}
+.call.mini .kicker{margin:0}.call.mini .ring{margin:0}
+.call.mini .fold{position:static;color:var(--ink)}
 .ring{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
 .ring svg{width:34px;height:34px;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:4}
@@ -228,7 +233,7 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
 
  <div class="layer" id="L-cover"><div class="cover">
   <div class="kicker">數位鑑識調查體驗</div><h1>一台離職員工的電腦</h1><div class="line"></div>
-  <p>今天，請您扮演委託方：收到我們的報告、和分析師討論，最後決定下一步。</p>
+  <p>今天，請您扮演委託方：收到我們的報告、看進階分析查到什麼，最後決定下一步。</p>
   <p class="mute">按「下一步」、鍵盤 →、空白鍵或簡報筆繼續</p>
  </div></div>
 
@@ -288,7 +293,7 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
     <p><strong>初篩報告</strong>：拿到電腦後快速產出，幫您決定先看哪裡、先查什麼。</p>
     <p><strong>進階分析</strong>：由分析師完整分析，從您最關心的問題開始，找出初篩看不到的資訊。</p>
     <p><strong>正式鑑識報告</strong>：經過完整程序，可以用在懲處、求償或訴訟。</p>
-    <p class="mute">今天先體驗初篩報告，再和分析師開會。</p></div>
+    <p class="mute">今天先體驗初篩報告，再看進階分析查到什麼。</p></div>
    <div class="t" data-s="flow3"><div class="kicker">第三幕</div><h2>初篩報告可以直接用在懲處或訴訟嗎？</h2>
     <p>初篩報告標示「未經分析師覆核」，用途是排定調查的先後。要作為正式證據，需要經過正式的鑑識程序：</p>
     <p>覆核每一筆紀錄、計算並記錄證物的雜湊值、記錄證物從取得到提出的每一次經手。</p></div>
@@ -309,7 +314,7 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
 
  <div class="layer" id="L-decide"><div class="slide">
   <div class="txt"><div class="t on"><div class="kicker">決策點</div><h2>看完報告，您最想先知道什麼？</h2>
-   <p>報告幫您排出了先後。如果您真的是這家公司的稽核主管，最想先請分析師回答哪些問題？</p>
+   <p>報告幫您排出了先後。如果您真的是這家公司的稽核主管，最想先透過進階分析回答哪些問題？</p>
    <p class="mute">進階分析會完整檢查整台電腦，從您勾選的問題開始。右邊可以直接點選，勾選的問題會帶到第二幕。</p></div></div>
   <div class="vis"><div class="form">
    <div class="h">您最想先知道哪些事？（可以複選）</div>
@@ -324,15 +329,15 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
   </div></div>
  </div></div>
 
- <div class="layer" id="L-act2"><div class="act"><div class="n">第二幕</div><h1>和分析師開會</h1><div class="bar"></div>
-  <p class="mute">報告指出方向，分析師順著線索往下查</p>
+ <div class="layer" id="L-act2"><div class="act"><div class="n">第二幕</div><h1>進階分析</h1><div class="bar"></div>
+  <p class="mute">報告指出方向，進階分析順著線索往下查</p>
   <div class="gate" id="gate"><p>請輸入講者公布的代碼</p><input type="text" id="code" inputmode="numeric" autocomplete="off" aria-label="代碼"> <button type="button" class="small" id="unlock">繼續</button><div class="err" id="codeerr"></div></div>
   <div class="picked" id="picked"><span class="mute">您在決策點勾選的問題：</span><ul id="pickedlist"></ul></div>
  </div></div>
 
  <div class="layer" id="L-mail"><div class="slide">
-  <div class="txt"><div class="t on"><div class="kicker">分析師查到</div><h2>郵件寄給了誰</h2>
-   <p>郵件程式有自己的資料庫，郵件檔案還經過加密。分析師解讀後發現：15:28 在郵件程式設定了一個個人信箱，「已發送」資料夾裡有兩封郵件。</p></div></div>
+  <div class="txt"><div class="t on"><div class="kicker">進階分析查到</div><h2>郵件寄給了誰</h2>
+   <p>郵件程式有自己的資料庫，郵件檔案還經過加密。進階分析解讀後發現：15:28 在郵件程式設定了一個個人信箱，「已發送」資料夾裡有兩封郵件。</p></div></div>
   <div class="vis"><div class="panel">
    <h3>郵件程式的「已發送」資料夾</h3>
    <table class="ev"><tr><th>寄出時間</th><th>收件者</th><th>主旨</th><th>內容</th></tr>
@@ -343,9 +348,9 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
  </div></div>
 
  <div class="layer" id="L-cloud"><div class="slide">
-  <div class="txt"><div class="t on"><div class="kicker">分析師查到</div><h2>雲端上傳了什麼</h2>
+  <div class="txt"><div class="t on"><div class="kicker">進階分析查到</div><h2>雲端上傳了什麼</h2>
    <p>雲端程式的紀錄顯示，同一個壓縮檔被上傳到雲端，接著建立了分享連結，這個連結就出現在第二封郵件裡。</p>
-   <div class="value">報告指出「這裡有郵件和雲端程式」，分析師查出「寄給了誰、傳了什麼」。</div></div></div>
+   <div class="value">報告指出「這裡有郵件和雲端程式」，進階分析查出「寄給了誰、傳了什麼」。</div></div></div>
   <div class="vis"><div class="panel">
    <h3>雲端程式與郵件的紀錄</h3>
    <table class="ev"><tr><th>時間</th><th>紀錄</th></tr>
@@ -358,9 +363,9 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
  </div></div>
 
  <div class="layer" id="L-wifi"><div class="slide">
-  <div class="txt"><div class="t on"><div class="kicker">分析師查到</div><h2>一張隨身無線網卡</h2>
+  <div class="txt"><div class="t on"><div class="kicker">進階分析查到</div><h2>一張隨身無線網卡</h2>
    <p>14:44 前後接上了一張 USB 無線網卡，14:48 從光碟機裡的網卡驅動程式光碟安裝了驅動程式（14:47 執行的光碟程式，推論也來自這片光碟）。</p>
-   <p class="mute">分析師的推論：P.ZHAO 可能是個人的手機熱點或分享器，但電腦上的紀錄不能證明這個網路是誰的。</p>
+   <p class="mute">進階分析的推論：P.ZHAO 可能是個人的手機熱點或分享器，但電腦上的紀錄不能證明這個網路是誰的。</p>
    <div class="value">「不得上網」的規定，被一張隨身無線網卡繞過了。這對改善內控很有幫助。</div></div></div>
   <div class="vis"><div class="cards">
    <div class="rv" style="--d:1"><span class="ic">📶</span><b>USB 無線網卡</b><span class="tm">14:44</span> 前後接上<br><span class="mute">14:48 從光碟安裝驅動程式</span></div>
@@ -370,9 +375,9 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
  </div></div>
 
  <div class="layer" id="L-recover"><div class="slide">
-  <div class="txt"><div class="t on"><div class="kicker">分析師查到</div><h2>刪掉的文件，救回來了</h2>
+  <div class="txt"><div class="t on"><div class="kicker">進階分析查到</div><h2>刪掉的文件，救回來了</h2>
    <p>6 份 JMXM 文件和那個壓縮檔，內容都還能完整讀出；文書軟體的自動備份資料夾裡，還留著其中兩份的備份。</p>
-   <p class="mute">分析師的推論：這些資料夾大約在 15:41，也就是關機前兩分鐘被直接刪除，沒有經過資源回收筒。</p></div></div>
+   <p class="mute">進階分析的推論：這些資料夾大約在 15:41，也就是關機前兩分鐘被直接刪除，沒有經過資源回收筒。</p></div></div>
   <div class="vis"><div class="files">
    <div class="f" style="--d:0"><svg viewBox="0 0 56 72"><rect class="doc" x="4" y="4" width="48" height="64" rx="6"/></svg><span class="lab">配方</span></div>
    <div class="f" style="--d:1"><svg viewBox="0 0 56 72"><rect class="doc" x="4" y="4" width="48" height="64" rx="6"/></svg><span class="lab">流程图</span></div>
@@ -19868,7 +19873,7 @@ window.FTVizData={mode:"management",cats:[
     {ch:0, layer:'mem', s:'mem4', mem:4},
     {ch:0, layer:'flow', s:'flow1', flow:1},
     {ch:1, layer:'act1'},
-    {ch:1, layer:'report', target:'free:header', free:true, html:'<div class="kicker">報告送到了</div><h2>這是這台電腦的初篩報告</h2><p>先看一次完整的報告。講師會從上到下示範怎麼閱讀，報告可以自由捲動、點選。</p><p class="mute">這台電腦是簡體中文環境，所以檔名是簡體字。</p>'},
+    {ch:1, layer:'report', target:'free:header', free:true, mini:3, html:'<div class="kicker">報告送到了</div><h2>這是這台電腦的初篩報告</h2><p>先看一次完整的報告。講師會從上到下示範怎麼閱讀，報告可以自由捲動、點選。</p><p class="mute">這台電腦是簡體中文環境，所以檔名是簡體字。</p>'},
     {ch:1, layer:'report', target:'header', html:'<div class="kicker">報告區塊解析</div><h2>基本資料與統計數字</h2><p>報告最上面是基本資料、閱讀提示，以及一排統計數字：上過幾個網站、開過幾份文件、接過幾台外接裝置。</p>'},
     {ch:1, layer:'report', target:'flags', html:'<div class="kicker">任務 1</div><h2>只花五分鐘：應該先從哪裡看起？</h2><p>「風險行為」依照預先定義的規則，列出值得留意的紀錄，每條前面標著高、中、低。</p>'},
     {ch:1, layer:'report', target:'flags-high', html:'<p>兩條標為「高」：<strong>隨身碟上</strong>和<strong>光碟上</strong>，都出現了 JMXM 的文件。</p>'},
@@ -19878,13 +19883,11 @@ window.FTVizData={mode:"management",cats:[
     {ch:1, layer:'report', target:'foot-1', html:'<p><code>JMXM010-技术资料-配方.doc</code>：14:17 從公司伺服器開啟，15:12 出現在一個壓縮檔裡。本機 D 槽也有一份，已經被刪除。</p>'},
     {ch:1, layer:'report', target:'foot-2', html:'<p><code>JMXM021-技术资料-项目概况.doc</code>：14:38 出現在隨身碟上，15:35 又出現在光碟上。</p>'},
     {ch:1, layer:'report', target:'foot-del', html:'<p>標著「已刪除」的，是 D 槽裡被刪掉的副本。檔案刪了，報告還是找得到它們曾經在哪裡。</p>'},
-    {ch:1, layer:'report', target:'free:foot', free:true, html:'<span class="you">換您看看</span><p>其他幾張卡片，也看看它們去了哪裡。卡片上方的勾選框可以篩選。</p>' + TIMER},
     {ch:1, layer:'report', target:'foot', html:'<div class="kicker">我們的解讀</div><p>機密資料從伺服器出發，先到了本機 D 槽，再出現在隨身碟、光碟和一個壓縮檔裡；D 槽的副本後來被刪除。</p><div class="value">報告把散落在電腦各處的紀錄，直接串成資料的去向。</div><p class="mute">報告寫的是檔案「出現」在某處，而不是「被複製」過去。這個差別，第三幕會再談。</p>'},
     {ch:1, layer:'report', target:'device', html:'<div class="kicker">任務 3</div><h2>離開前發生了什麼？違反了哪些規定？</h2><p><strong>私接儲存裝置</strong>：14:35 接上一支 Kingston 隨身碟，報告記下了出廠序號。日後取得隨身碟時，可以用序號確認是不是同一支。</p>'},
     {ch:1, layer:'report', target:'web-search', html:'<p><strong>連上網際網路</strong>：14:55 開始有瀏覽紀錄。在 Bing 搜尋的關鍵字是「foxmail」，一種郵件軟體。</p><p class="mute">瀏覽紀錄裡也有很多首頁自動載入的廣告網址，報告有提醒：不代表每一筆都是使用者自己點的。</p>'},
     {ch:1, layer:'report', target:'dl-zip', html:'<p>15:08 下載了雲端硬碟程式「百度雲管家」的安裝檔；15:12，D 槽出現一個壓縮檔 <code>重要资料.rar</code>，裡面是 JMXM010 的三份技術資料。</p>'},
     {ch:1, layer:'report', target:'end', html:'<p>15:42，郵件程式和雲端程式的桌面捷徑被移入資源回收筒；一分鐘後，15:43 關機。</p>'},
-    {ch:1, layer:'report', target:'free:flags', free:true, html:'<span class="you">換您看看</span><p>回到「風險行為」和「重點時間線」，把這一個半小時從頭看一遍。</p>' + TIMER},
     {ch:1, layer:'report', target:'timeline', html:'<div class="kicker">我們的解讀</div><p>私接隨身碟、連上網際網路，兩條公司規定都有違反的紀錄。報告也把「下載傳輸軟體、出現壓縮檔、刪除程式捷徑、隨即關機」這一串組合標了出來。</p><div class="value">可能違規的時間、裝置序號，報告都直接列出，讓您第一時間知道要先確認哪些事。</div><p>至於郵件和雲端程式寄了什麼、傳了什麼，公司電腦又是怎麼連上網的，要由進階分析來回答。</p>'},
     {ch:2, layer:'decide'},
     {ch:3, layer:'act2', gate:true},
@@ -19911,7 +19914,7 @@ window.FTVizData={mode:"management",cats:[
     {ch:5, layer:'flow', s:'flow0', flow:0},
     {ch:5, layer:'end', t:'謝謝您的參與'}
   ];
-  var CH = ['開場', '第一幕　收到報告', '決策點', '第二幕　分析師', '第三幕　證據到行動', '收尾'];
+  var CH = ['開場', '第一幕　收到報告', '決策點', '第二幕　進階分析', '第三幕　證據到行動', '收尾'];
   var GATE = S.findIndex(function(x){ return x.gate; });
   var unlocked = false;
   try { unlocked = sessionStorage.getItem('pt-unlocked') === '1'; } catch(e) {}
@@ -20042,8 +20045,20 @@ window.FTVizData={mode:"management",cats:[
     rep.classList.add('dim');
     setTimeout(apply, 220);
   }
+  /* 自由捲動的步驟：說明框可以收合成一行；mini 指定幾秒後自動收合 */
+  var miniT = null;
+  function setMini(on){ call.classList.toggle('mini', on); var f = call.querySelector('.fold'); if (f) f.textContent = on ? '展開說明' : '收合'; }
+  function addFold(st){
+    var f = document.createElement('button'); f.type = 'button'; f.className = 'fold'; f.textContent = '收合';
+    f.onclick = function(e){ e.stopPropagation(); clearTimeout(miniT); setMini(!call.classList.contains('mini')); f.blur(); };
+    call.appendChild(f);
+    if (st.mini) miniT = setTimeout(function(){ if (S[cur] === st) setMini(true); }, st.mini * 1000);
+  }
+  call.addEventListener('click', function(e){ if (call.classList.contains('mini') && !e.target.closest('.tbtn')) { clearTimeout(miniT); setMini(false); } });
   function placeCall(st, box, dock){
+    clearTimeout(miniT);
     call.className = 'call'; call.innerHTML = st.html || '';
+    if (st.free) addFold(st);
     var sr = stage.getBoundingClientRect(), ir = rep.getBoundingClientRect();
     var narrow = matchMedia('(max-width: 900px)').matches;
     if (dock && box) {
