@@ -398,14 +398,14 @@ button.small{font:inherit;font-size:15px;padding:4px 14px;border:1px solid var(-
 
  <div class="layer" id="L-tl"><div class="slide">
   <div class="txt">
-   <div class="t" data-s="tl0"><div class="kicker">把所有線索放在一起</div><h2>報告畫出的時間線</h2><p>白色的每一列都來自初篩報告。中間的虛線，是報告看不到、需要分析師補上的部分。</p></div>
+   <div class="t" data-s="tl0"><div class="kicker">把所有線索放在一起</div><h2>報告畫出的時間線</h2><p>白色的每一列都來自初篩報告。中間的虛線，是初篩報告看不到的部分；委託進階分析之後，我們額外查到的資訊會一段一段補上。</p></div>
    <div class="t" data-s="tl1"><h2>機密資料夾到了本機</h2><p>伺服器上的機密資料夾，被設定成這台電腦的一個磁碟，接著出現在本機 D 槽。</p></div>
    <div class="t" data-s="tl2"><h2>繞過上網的限制</h2><p>接上 USB 無線網卡，連上無線網路 P.ZHAO，這才開始上網。</p></div>
    <div class="t" data-s="tl3"><h2>五分鐘內傳出</h2><p>設定個人信箱、寄出附有壓縮檔的郵件、上傳到雲端、建立分享連結、再寄出連結。</p></div>
    <div class="t" data-s="tl4"><h2>關機前的清理</h2><p>關機前兩分鐘，D 槽的機密資料夾和壓縮檔被刪除。</p>
-    <div class="value">初篩報告在第一時間畫出輪廓，分析師把中間的空白補起來，就成了一條完整的經過。</div></div>
+    <div class="value">初篩報告在第一時間畫出輪廓，進階分析把中間的空白補起來，就成了一條完整的經過。</div></div>
   </div>
-  <div class="vis"><div class="tl" id="tl"><div class="legend"><span>白底：初篩報告</span><span class="b">藍底：分析師</span></div></div></div>
+  <div class="vis"><div class="tl" id="tl"><div class="legend"><span>白底：初篩報告</span><span class="b">藍底：進階分析</span></div></div></div>
  </div></div>
 
  <div class="layer" id="L-act3"><div class="act"><div class="n">第三幕</div><h1>從證據到行動</h1><div class="bar"></div><p class="mute">證據能證明到哪裡？</p></div></div>
@@ -19868,11 +19868,11 @@ window.FTVizData={mode:"management",cats:[
     {ch:0, layer:'mem', s:'mem4', mem:4},
     {ch:0, layer:'flow', s:'flow1', flow:1},
     {ch:1, layer:'act1'},
-    {ch:1, layer:'report', target:'header', html:'<div class="kicker">報告送到了</div><h2>這是這台電腦的初篩報告</h2><p>最上面是基本資料、閱讀提示，以及一排統計數字：上過幾個網站、開過幾份文件、接過幾台外接裝置。</p><p class="mute">這台電腦是簡體中文環境，所以檔名是簡體字。</p>'},
+    {ch:1, layer:'report', target:'free:header', free:true, html:'<div class="kicker">報告送到了</div><h2>這是這台電腦的初篩報告</h2><p>先看一次完整的報告。講師會從上到下示範怎麼閱讀，報告可以自由捲動、點選。</p><p class="mute">這台電腦是簡體中文環境，所以檔名是簡體字。</p>'},
+    {ch:1, layer:'report', target:'header', html:'<div class="kicker">報告區塊解析</div><h2>基本資料與統計數字</h2><p>報告最上面是基本資料、閱讀提示，以及一排統計數字：上過幾個網站、開過幾份文件、接過幾台外接裝置。</p>'},
     {ch:1, layer:'report', target:'flags', html:'<div class="kicker">任務 1</div><h2>只花五分鐘：應該先從哪裡看起？</h2><p>「風險行為」依照預先定義的規則，列出值得留意的紀錄，每條前面標著高、中、低。</p>'},
     {ch:1, layer:'report', target:'flags-high', html:'<p>兩條標為「高」：<strong>隨身碟上</strong>和<strong>光碟上</strong>，都出現了 JMXM 的文件。</p>'},
     {ch:1, layer:'report', target:'timeline', html:'<p>「重點時間線」把這些紀錄依時間排成一張表。請留意時間的範圍。</p>'},
-    {ch:1, layer:'report', target:'free:flags', free:true, html:'<span class="you">換您看看</span><p>報告可以自由捲動、點選。憑直覺判斷：應該先從哪裡看起？哪一條最讓您在意？</p>' + TIMER},
     {ch:1, layer:'report', target:'timeline', html:'<div class="kicker">我們的解讀</div><p>先看離職當天下午 <strong>14:15 到 15:43</strong>。11 條規則裡有 2 條是「高」，而且全部集中在這段時間。</p>' + DAY + '<div class="value">不用讀完整份報告，五分鐘就知道先從哪裡查。</div><p class="mute">報告也註明：每一條只表示留有紀錄，不代表已確認原因或目的。報告只檢查預先定義的規則，沒有標出來的不代表沒有發生，進階分析仍會完整檢查。</p>'},
     {ch:1, layer:'report', target:'foot', html:'<div class="kicker">任務 2</div><h2>機密資料去了哪些地方？</h2><p>報告的「檔案足跡」，把同一個檔名在不同位置出現的紀錄串在一起。每張卡片是一份文件，箭頭表示時間的先後。</p>'},
     {ch:1, layer:'report', target:'foot-1', html:'<p><code>JMXM010-技术资料-配方.doc</code>：14:17 從公司伺服器開啟，15:12 出現在一個壓縮檔裡。本機 D 槽也有一份，已經被刪除。</p>'},
@@ -20087,7 +20087,7 @@ window.FTVizData={mode:"management",cats:[
     ['15:42','刪除郵件程式與雲端程式的桌面捷徑','r'],['15:43','關機','r']];
   var tlEl = document.getElementById('tl');
   TL.forEach(function(r){ var d = document.createElement('div'); d.className = 'row ' + (r[2] === 'r' ? 'rep' : 'an'); d.dataset.g = r[3] || 0;
-    d.innerHTML = '<span class="tm">' + r[0] + '</span><span>' + r[1] + '</span><span class="src">' + (r[2] === 'r' ? '初篩報告' : '分析師') + '</span>'; tlEl.appendChild(d); });
+    d.innerHTML = '<span class="tm">' + r[0] + '</span><span>' + r[1] + '</span><span class="src">' + (r[2] === 'r' ? '初篩報告' : '進階分析') + '</span>'; tlEl.appendChild(d); });
   function setTL(n){ [].forEach.call(tlEl.querySelectorAll('.an'), function(d){ var g = +d.dataset.g; d.classList.toggle('hide', g > n); d.classList.toggle('new', g === n); }); }
 
   /* ---- 場景 ---- */
